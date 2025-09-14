@@ -1,0 +1,47 @@
+import java.util.*;
+public class graphcreate {
+    static void bfs(List<List<Integer>> graph, int node){
+        boolean[] visited = new boolean[graph.size()];
+        Queue<Integer> queue = new LinkedList<>();
+        queue.add(node);
+        visited[node] = true;
+        while(!queue.isEmpty()){
+            int cur = queue.poll();
+            System.out.println(cur);
+            for(int ele : graph.get(cur)){
+                if(!visited[ele]){
+                    queue.add(ele);
+                    visited[ele]=true;
+                }
+            }
+        }
+    }
+    static void dfs(List<List<Integer>> graph, int node, boolean[] visited){
+        System.out.print(node+ " ");
+        visited[node]=true;
+        for(int ele: graph.get(node)){
+            if(!visited[ele]){
+                dfs(graph,ele,visited);
+            }
+        }
+    }
+    public static void main(String[] args) {
+        int v = 4;
+        List<List<Integer>> graph = new ArrayList<>();
+        for(int i =0; i<v; i++){
+            graph.add(new ArrayList<>());
+
+        }
+        graph.get(0).add(1);
+        graph.get(0).add(3);
+        graph.get(1).add(0);
+        graph.get(1).add(2);
+        graph.get(2).add(1);
+        graph.get(2).add(3);
+        graph.get(3).add(0);
+        graph.get(3).add(2);
+        System.out.println(graph);
+        dfs(graph, 0, new boolean[v]);
+        bfs(graph, 0);
+    }
+}
